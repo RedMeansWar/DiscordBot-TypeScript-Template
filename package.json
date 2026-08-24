@@ -1,0 +1,38 @@
+{
+  "name": "discord-bot-template",
+  "version": "1.0.0",
+  "description": "A template bot made in TypeScript",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RedMeansWar/DiscordBot-TypeScript-Template.git"
+  },
+  "license": "MIT",
+  "author": "RedMeansWar",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development ts-node -r tsconfig-paths/register src/index.ts",
+    "deploy": "ts-node -r tsconfig-paths/register src/utils/deploy.ts",
+    "build": "tsc && tsc-alias",
+    "start": "cross-env NODE_ENV=production node dist/index.js"
+  },
+  "dependencies": {
+    "chokidar": "^5.0.0",
+    "discord.js": "^14.27.0",
+    "env-x": "github:RedMeansWar-Development/Env-X"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "cross-env": "^10.1.0",
+    "ts-node": "^10.9.2",
+    "tsc-alias": "^1.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "github:RedMeansWar-Development/Env-X#ff3f843e7ec6bcaf1929241d9092736d6d1b3073": true
+  },
+  "overrides": {
+    "undici": "^6.27.0"
+  }
+}
