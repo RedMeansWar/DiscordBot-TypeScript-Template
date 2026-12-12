@@ -1,7 +1,7 @@
 import { EmbedBuilder } from 'discord.js';
-import { Interaction } from 'src/common/structures/interaction';
-import { embedRegistry } from 'src/decorators/decorator-registry';
-import { AnyInteractionType } from 'src/types/interaction.type';
+import { Interaction } from '@structures/interaction';
+import { embedRegistry } from '@decorators/decorator-registry';
+import { AnyInteractionType } from '@bot-types/interaction.type';
 
 type EmbedOptions = {
     title?: string;

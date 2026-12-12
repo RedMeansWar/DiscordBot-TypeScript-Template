@@ -1,6 +1,6 @@
 import { REST, Routes } from "discord.js";
 import { loadAll } from "./loader";
-import { commandRegistry } from "src/decorators/decorator-registry";
+import { commandRegistry } from "@decorators/decorator-registry";
 import { EnvX } from "env-x";
 import path from 'path';
 

@@ -1,8 +1,8 @@
 import { PermissionFlagsBits } from 'discord.js';
-import { Interaction } from 'src/common/structures/interaction';
-import { Command } from 'src/decorators/command.decorator';
-import { BaseCommand } from 'src/interactions/commands/base-command';
-import { botRoleErrorEmbed } from 'src/utils/embed';
+import { Interaction } from '@structures/interaction';
+import { Command } from '@decorators/command.decorator';
+import { BaseCommand } from '@interactions/base-command';
+import { botRoleErrorEmbed } from '@utils/embed';
 
 @Command({
     name: 'kick',

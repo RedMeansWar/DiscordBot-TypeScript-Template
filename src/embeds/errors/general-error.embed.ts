@@ -1,6 +1,6 @@
 import { EmbedBuilder } from 'discord.js';
-import { Embed } from 'src/decorators/embed.decorator';
-import { Colors } from 'src/utils/colors';
+import { Embed } from '@decorators/embed.decorator';
+import { Colors } from '@utils/colors';
 
 type ErrorData = {
     errorMessage: string;

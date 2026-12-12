@@ -1,9 +1,9 @@
-import { Command } from "src/decorators/command.decorator";
-import { BaseCommand } from "../base-command";
-import { commandRegistry } from "src/decorators/decorator-registry";
+import { Command } from "@decorators/command.decorator";
+import { commandRegistry } from "@decorators/decorator-registry";
+import { Interaction } from "@structures/interaction";
 import { EnvX } from "env-x";
-import { Interaction } from "src/common/structures/interaction";
 import path from "path";
+import { BaseCommand } from "@interactions/base-command";
 
 const env = new EnvX();
 const DEV_IDS = (env.get<string>('DEV_IDS') ?? '').split(',');
@@ -13,8 +13,7 @@ const DEV_IDS = (env.get<string>('DEV_IDS') ?? '').split(',');
     description: 'Reload a command without restarting the bot',
     guildOnly: true,
     options: (builder) => builder
-        .addStringOption(opt => opt.setName('command').setDescription('Command name to reload').setRequired(true)
-    ),
+        .addStringOption(opt => opt.setName('command').setDescription('Command name to reload').setRequired(true)),
 })
 export class ReloadCommand extends BaseCommand {
     async execute(interaction: Interaction) {

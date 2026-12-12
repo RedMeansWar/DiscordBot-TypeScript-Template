@@ -1,4 +1,4 @@
-import { LogLevel } from "src/common/enums/log-level.enum";
+import { LogLevel } from "@common/enums/log-level.enum";
 
 function log(message: string, level: LogLevel = LogLevel.INFO, meta?: any) {
     const timestamp = new Date().toISOString();

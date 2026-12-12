@@ -1,6 +1,6 @@
+import { Interaction } from '@structures/interaction';
+import { errorEmbed } from '@utils/embed';
 import { EmbedBuilder, InteractionReplyOptions } from 'discord.js';
-import { Interaction } from 'src/common/structures/interaction';
-import { errorEmbed } from 'src/utils/embed';
 
 export abstract class BaseCommand {
     // Reply with success

@@ -1,6 +1,6 @@
 import { ChatInputCommandInteraction, EmbedBuilder } from "discord.js";
-import { Embed } from "src/decorators/embed.decorator";
-import { Colors } from "src/utils/colors";
+import { Embed } from "@decorators/embed.decorator";
+import { Colors } from "@utils/colors";
 
 @Embed('bot_permissions_error')
 export class BotPermissionDeniedError {

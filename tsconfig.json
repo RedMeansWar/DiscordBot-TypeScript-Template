@@ -11,10 +11,17 @@
     "resolveJsonModule": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "paths": {
-      "src/*": ["src/*"]
+      "@common/*": ["./src/common/*"],
+      "@interactions/*": ["./src/interactions/*"],
+      "@commands/*": ["./src/interactions/commands/*"],
+      "@buttons/*": ["./src/interactions/buttons/*"],
+      "@events/*": ["./src/events/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@bot-types/*": ["./src/types/*"],
+      "@decorators/*": ["./src/decorators/*"],
+      "@structures/*": ["./src/common/structures/*"],
+      "@routers/*": ["./src/common/routers/*"]
     }
   },
   "include": ["src/**/*"],

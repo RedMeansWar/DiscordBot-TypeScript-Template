@@ -1,11 +1,12 @@
-import { Client, GatewayIntentBits, Events } from 'discord.js';
-import { commandRegistry, buttonRegistry, modalRegistry, menuRegistry, eventRegistry } from './decorators/decorator-registry';
+import { Client, Events, GatewayIntentBits } from 'discord.js';
 import { EnvX } from 'env-x';
-import { loadAll } from './utils/loader';
-import { errorEmbed } from './utils/embed';
-import { deploy } from './utils/deploy';
-import { Interaction } from './common/structures/interaction';
 import path from 'path';
+import { buttonRouter } from './common/routers/button.router';
+import { Interaction } from './common/structures/interaction';
+import { buttonRegistry, commandRegistry, eventRegistry, menuRegistry, modalRegistry, sharedButtonRegistry } from './decorators/decorator-registry';
+import { deploy } from './utils/deploy';
+import { errorEmbed } from './utils/embed';
+import { loadAll } from './utils/loader';
 
 const env = new EnvX();
 const isDev = env.get<string>('NODE_ENV') === 'development';
@@ -59,15 +60,12 @@ async function main() {
             } else if (interaction.isAutocomplete()) {
                 const cmd = commandRegistry.get(interaction.commandName);
                 await cmd?.autocomplete?.(interaction);
-
             } else if (interaction.isButton()) {
-                const btn = buttonRegistry.get(interaction.customId);
-                await btn?.execute(interaction);
-
+                await buttonRouter.handle(interaction);
+                return;
             } else if (interaction.isModalSubmit()) {
                 const modal = modalRegistry.get(interaction.customId);
                 await modal?.execute(interaction);
-
             } else if (interaction.isAnySelectMenu()) {
                 const menu = menuRegistry.get(interaction.customId);
                 await menu?.execute(interaction);
@@ -93,8 +91,10 @@ async function main() {
         watchCommands();
     }
 
+    console.log('------------------------------------------------------------');
     console.log(`Loaded ${commandRegistry.size} slash commands`);
     console.log(`Loaded ${buttonRegistry.size} buttons`);
+    console.log(`Loaded ${sharedButtonRegistry.size} shared buttons`);
     console.log(`Loaded ${modalRegistry.size} modals`);
     console.log(`Loaded ${menuRegistry.size} menus`);
     console.log(`Loaded ${eventRegistry.length} events`);

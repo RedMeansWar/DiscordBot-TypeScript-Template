@@ -1,4 +1,4 @@
-import { commandRegistry } from "src/decorators/decorator-registry";
+import { commandRegistry } from "@decorators/decorator-registry";
 import chokidar from 'chokidar';
 import path from 'path';
 

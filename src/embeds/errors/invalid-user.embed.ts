@@ -1,7 +1,7 @@
-import { EmbedBuilder } from "node_modules/@discordjs/builders/dist";
-import { Embed } from "src/decorators/embed.decorator";
-import { AnyInteractionType } from "src/types/interaction.type";
-import { Colors } from "src/utils/colors";
+import { EmbedBuilder } from "discord.js";
+import { Embed } from "@decorators/embed.decorator";
+import { AnyInteractionType } from "@bot-types/interaction.type";
+import { Colors } from "@utils/colors";
 
 @Embed('user_invalid')
 export class UserInvalidError {

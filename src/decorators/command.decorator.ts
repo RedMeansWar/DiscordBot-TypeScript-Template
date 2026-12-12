@@ -1,6 +1,6 @@
 import { SlashCommandBuilder, SlashCommandOptionsOnlyBuilder, SlashCommandSubcommandBuilder, SlashCommandSubcommandsOnlyBuilder } from "discord.js";
 import { commandRegistry } from "./decorator-registry";
-import type { Command } from "src/types/command.type";
+import type { Command } from "@bot-types/command.type";
 
 type SubcommandMeta = {
     name: string;

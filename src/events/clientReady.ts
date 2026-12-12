@@ -1,5 +1,5 @@
 import { Client, Events } from 'discord.js';
-import { Event } from 'src/decorators/event.decorator';
+import { Event } from '@decorators/event.decorator';
 
 @Event(Events.ClientReady, true)
 export class ClientReadyEvent {
