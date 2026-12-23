@@ -16,6 +16,7 @@ type CommandMeta = {
     cooldown?: { seconds: number; scope?: 'user' | 'guild' | 'global' };
     permissions?: { user?: bigint[]; bot?: bigint[] };
     guildOnly?: boolean;
+    devOnly?: boolean;
     options?: (builder: SlashCommandBuilder) => SlashCommandBuilder | SlashCommandOptionsOnlyBuilder | SlashCommandSubcommandsOnlyBuilder;
     subcommands?: SubcommandMeta[];
 };
@@ -45,6 +46,7 @@ export function Command(meta: CommandMeta): ClassDecorator {
             cooldown: meta.cooldown,
             permissions: meta.permissions,
             guildOnly: meta.guildOnly,
+            devOnly: meta.devOnly,
             execute: instance.execute.bind(instance),
             autocomplete: instance.autocomplete?.bind(instance),
         };

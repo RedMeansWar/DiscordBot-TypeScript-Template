@@ -14,4 +14,5 @@ export type Command = {
     cooldown?: { seconds: number, scope?: 'user' | 'guild' | 'global' };
     permissions?: { user?: bigint[]; bot?: bigint[] };
     guildOnly?: boolean;
+    devOnly?: boolean;
 };

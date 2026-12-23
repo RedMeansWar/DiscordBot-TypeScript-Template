@@ -4,6 +4,7 @@ import { Interaction } from "@structures/interaction";
 import { EnvX } from "env-x";
 import path from "path";
 import { BaseCommand } from "@interactions/base-command";
+import { isDeveloper } from "@common/guards/dev.guard";
 
 const env = new EnvX();
 const DEV_IDS = (env.get<string>('DEV_IDS') ?? '').split(',');
@@ -12,14 +13,15 @@ const DEV_IDS = (env.get<string>('DEV_IDS') ?? '').split(',');
     name: 'reload',
     description: 'Reload a command without restarting the bot',
     guildOnly: true,
+    devOnly: true,
     options: (builder) => builder
         .addStringOption(opt => opt.setName('command').setDescription('Command name to reload').setRequired(true)),
 })
 export class ReloadCommand extends BaseCommand {
     async execute(interaction: Interaction) {
         // Dev only
-        if (!DEV_IDS.includes(interaction.user.id))
-            return void await this.error(interaction, 'This command is for developers only.');
+        if (!isDeveloper(interaction.raw))
+            return void await this.error(interaction, "you do not have permission to use this command. This command is restricted to bot developers only.");
 
         const commandName = interaction.options.getString('command', true).toLowerCase();
         const existing = commandRegistry.get(commandName);
