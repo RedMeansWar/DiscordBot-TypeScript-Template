@@ -11,14 +11,16 @@ export abstract class BaseButton {
         this.metadata = meta;
     }
 
-public toComponent(customId?: string): ButtonBuilder {
+    public toComponent(customId?: string): ButtonBuilder {
         if (!this.metadata)
             throw new Error('Button metadata is not set. Please ensure that the button is properly decorated with @Button.');
 
         return CreateButton(this.metadata, customId);
     }
 
-    // Reply with success
+    /**
+     * Reply with success
+     */
     protected async success(interaction: ButtonContext, message: string, options?: Partial<InteractionReplyOptions>): Promise<void> {
         const embed = new EmbedBuilder()
             .setDescription(`✅ ${message}`)

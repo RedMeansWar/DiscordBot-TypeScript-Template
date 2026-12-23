@@ -11,5 +11,7 @@ export const embedRegistry          = new Collection<string, EmbedEntry>();
 export const buttonRegistry         = new Collection<string, Button>();
 export const sharedButtonRegistry   = new Collection<string, Button>();
 export const modalRegistry          = new Collection<string, Modal>();
+export const sharedModalRegistry    = new Collection<string, Modal>();
 export const menuRegistry           = new Collection<string, SelectMenu>();
+export const sharedMenuRegistry     = new Collection<string, SelectMenu>();
 export const eventRegistry: Event[] = [];

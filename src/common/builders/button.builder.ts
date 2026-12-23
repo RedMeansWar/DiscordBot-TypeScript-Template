@@ -1,7 +1,7 @@
 
 import type { Button, ButtonMeta } from '@bot-types/button.type';
 import { buttonRegistry, sharedButtonRegistry } from '@decorators/decorator-registry';
-import { MatchButtonPattern } from '@utils/button-pattern';
+import { MatchCustomIdPattern } from '@utils/custom-id';
 import { ActionRowBuilder, ButtonBuilder } from 'discord.js';
 
 /**
@@ -14,7 +14,7 @@ export function GetButton(customId: string): Button {
     if (button) return button;
 
     for (const [pattern, sharedButton] of sharedButtonRegistry) {
-        if (MatchButtonPattern(pattern, customId))
+        if (MatchCustomIdPattern(pattern, customId))
             return sharedButton;
     }
 

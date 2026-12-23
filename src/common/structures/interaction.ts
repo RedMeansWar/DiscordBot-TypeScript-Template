@@ -1,4 +1,4 @@
-import { ChatInputCommandInteraction, InteractionEditReplyOptions, InteractionReplyOptions, InteractionUpdateOptions, MessageFlags, MessagePayload } from "discord.js";
+import { ChatInputCommandInteraction, InteractionEditReplyOptions, InteractionReplyOptions, MessageFlags, MessagePayload, ModalBuilder } from "discord.js";
 
 export class Interaction {
     constructor(public readonly raw: ChatInputCommandInteraction) { }
@@ -9,7 +9,20 @@ export class Interaction {
     get channel() { return this.raw.channel; }
     get options() { return this.raw.options; }
     get commandName() { return this.raw.commandName; }
+    get client() { return this.raw.client; }
+    get createdAt() { return this.raw.createdAt; }
+    get createdTimestamp() { return this.raw.createdTimestamp; }
+    get id() { return this.raw.id; }
 
+    /**
+     * Shows a modal to the user in response to the interaction.
+     * @param modal The modal to be displayed.
+     * @throws Error if the interaction has already been replied to or deferred.
+     * @see https://discord.com/developers/docs/interactions/receiving-and-responding#responding-to-an-interaction
+     */
+    async showModal(modal: ModalBuilder): Promise<void> {
+        await this.raw.showModal(modal);
+    }
 
     /**
      * Defers the interaction response.

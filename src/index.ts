@@ -1,12 +1,25 @@
-import { Client, Events, GatewayIntentBits } from 'discord.js';
+import { modalRouter } from '@common/routers/modal.router';
+import { selectMenuRouter } from '@common/routers/select-menu.router';
+import { Client, Events, GatewayIntentBits, InteractionReplyOptions, MessageFlags } from 'discord.js';
 import { EnvX } from 'env-x';
 import path from 'path';
 import { buttonRouter } from './common/routers/button.router';
 import { Interaction } from './common/structures/interaction';
-import { buttonRegistry, commandRegistry, eventRegistry, menuRegistry, modalRegistry, sharedButtonRegistry } from './decorators/decorator-registry';
+import {
+    buttonRegistry,
+    commandRegistry,
+    embedRegistry,
+    eventRegistry,
+    menuRegistry,
+    modalRegistry,
+    sharedButtonRegistry,
+    sharedMenuRegistry,
+    sharedModalRegistry
+} from './decorators/decorator-registry';
 import { deploy } from './utils/deploy';
 import { errorEmbed } from './utils/embed';
 import { loadAll } from './utils/loader';
+import { syncCommands } from '@common/sync-commands';
 
 const env = new EnvX();
 const isDev = env.get<string>('NODE_ENV') === 'development';
@@ -23,8 +36,6 @@ const client = new Client({
 });
 
 async function main() {
-    // await restoreGiveaways(client);
-
     // prefix commands
     await loadAll(path.join(__dirname, 'prefix commands'));
 
@@ -38,7 +49,11 @@ async function main() {
     await loadAll(path.join(__dirname, 'embeds'));
     await loadAll(path.join(__dirname, 'events'));
 
-    // instantiate background socket telemtry loop immediately after code layers
+    await syncCommands({
+        clientId: env.get<string>('CLIENT_ID'),
+        token: env.get<string>('TOKEN'),
+    });
+
     for (const event of eventRegistry) {
         const fn = (...args: any[]) => event.execute(...args);
         event.once ? client.once(event.name, fn) : client.on(event.name, fn);
@@ -46,17 +61,15 @@ async function main() {
 
     client.on(Events.InteractionCreate, async (interaction) => {
         try {
-            // --- ChatInputCommand (slash command) ---
             if (interaction.isChatInputCommand()) {
                 const cmd = commandRegistry.get(interaction.commandName);
                 if (!cmd) return;
 
-                const swrpInt = new Interaction(interaction);
+                const botInt = new Interaction(interaction);
                 if ((cmd as any).defer)
-                    await swrpInt.defer((cmd as any).ephemeral ?? false);
+                    await botInt.defer((cmd as any).ephemeral ?? false);
 
-                await cmd.execute(swrpInt as any);
-            // --- Other interaction types (autocomplete, buttons, modals, select menus) ---
+                await cmd.execute(botInt as any);
             } else if (interaction.isAutocomplete()) {
                 const cmd = commandRegistry.get(interaction.commandName);
                 await cmd?.autocomplete?.(interaction);
@@ -64,11 +77,11 @@ async function main() {
                 await buttonRouter.handle(interaction);
                 return;
             } else if (interaction.isModalSubmit()) {
-                const modal = modalRegistry.get(interaction.customId);
-                await modal?.execute(interaction);
+                await modalRouter.handle(interaction);
+                return;
             } else if (interaction.isAnySelectMenu()) {
-                const menu = menuRegistry.get(interaction.customId);
-                await menu?.execute(interaction);
+                await selectMenuRouter.handle(interaction);
+                return;
             }
         } catch (err) {
             console.error(err);
@@ -79,9 +92,10 @@ async function main() {
             });
 
             if (interaction.isRepliable()) {
+                const payload = { embeds: [embed], flags: MessageFlags.Ephemeral };
                 interaction.replied || interaction.deferred
-                    ? await interaction.followUp({ embeds: [embed], ephemeral: true })
-                    : await interaction.reply({ embeds: [embed], ephemeral: true });
+                    ? await interaction.followUp(payload as InteractionReplyOptions)
+                    : await interaction.reply(payload as InteractionReplyOptions);
             }
         }
     });
@@ -95,14 +109,18 @@ async function main() {
     console.log(`Loaded ${commandRegistry.size} slash commands`);
     console.log(`Loaded ${buttonRegistry.size} buttons`);
     console.log(`Loaded ${sharedButtonRegistry.size} shared buttons`);
-    console.log(`Loaded ${modalRegistry.size} modals`);
-    console.log(`Loaded ${menuRegistry.size} menus`);
+    console.log(`Loaded ${modalRegistry.size} modals (${sharedModalRegistry.size} shared)`);
+    console.log(`Loaded ${menuRegistry.size} menus (${sharedMenuRegistry.size} shared)`);
+    console.log(`Loaded ${embedRegistry.size} embeds`);
     console.log(`Loaded ${eventRegistry.length} events`);
     console.log('------------------------------------------------------------');
 
-    deploy().catch(console.error);
+    try {
+        await deploy();
+    } catch (err) {
+        console.error('Command deployment failed:', err);
+    }
 
-    // bulk compatibility syncing at ready state
     await client.login(env.get<string>('TOKEN'));
 }
 
